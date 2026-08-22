@@ -4,6 +4,8 @@ Welcome to the official documentation wiki for **`view-ignored`**!
 
 `view-ignored` retrieves a list of files ignored or included by **Git**, **NPM**, **Yarn**, **JSR**, **Deno**, **Bun**, **VS Code Extension CLI (`vsce`)**, and custom targets.
 
+You can find it on [npmx.dev](https://npmx.dev/package/view-ignored) and [npmjs.com](https://npmjs.com/package/view-ignored).
+
 ## Why this library exists
 
 This library was created to solve several long-standing issues in the JavaScript ecosystem:
