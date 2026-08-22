@@ -85,7 +85,7 @@ This library was created to solve several long-standing issues in the JavaScript
 - [How to Use `scanStream`](How-to-use-stream) — Processing massive directory trees with minimal memory overhead using event streams.
 - [How to Use Incremental Updates](How-to-use-incremental) — Building and updating context incrementally path-by-path (`matcherContextAddPath` / `matcherContextRemovePath`) without scanning the whole file tree.
 - [How to Watch Files for Changes](How-to-watch-files) — Live file watcher integration (chokidar / fs.watch) combining initial scan with incremental event handling.
-- [How to Create a Target Plugin Package](How-to-create-plugin-public-npm-package) — Building and publishing custom target plugin NPM packages using Bun and TypeScript.
+- [How to Create a Target Plugin Package](How-to-create-plugin-public-npm-package) — Building and publishing custom target plugin NPM/JSR packages using `@view-ignored/create`.
 - [How to Contribute](How-to-contribute) — Architecture overview, setup, test suites (`bun test`, `bun run test:packlist`), linting, formatting, and PR guidelines.
 
 ---
