@@ -1,6 +1,6 @@
 # How to Pack an NPM Tarball
 
-This guide demonstrates how to use `view-ignored` with `makeNPM("publish")` to create a valid NPM package archive (`.tgz`) identical to the output of `npm pack`.
+This guide demonstrates how to use `view-ignored` with `makeNPM("publish")` (or `makeNPM()`) to create a valid NPM package archive (`.tgz`) identical to the output of `npm pack`.
 
 ## Why Use `view-ignored` for Tarball Packing?
 
@@ -9,6 +9,7 @@ Standard glob engines or naive directory walkers often include unnecessary build
 - Mandatory package files (`package.json`, `README*`, `LICENSE*`) are included.
 - `package.json` entry points (`main`, `module`, `bin`, `browser`) are included.
 - `files` array inclusions and `.npmignore` / `.gitignore` rules are respected.
+- `bundledDependencies` / `bundleDependencies` inside `node_modules/` are automatically detected and included.
 - Default exclusions (`node_modules`, VCS directories, lockfiles, debug logs) are applied.
 - `skipInternal: true` speeds up scans by skipping `.git` directory reads.
 
@@ -25,15 +26,15 @@ bun add view-ignored tar
 ```ts
 import * as vign from "view-ignored"
 import { makeNPM } from "view-ignored/targets"
-import tar from "tar"
+import * as tar from "tar"
 
 async function packNpmTarball(cwd: string = process.cwd(), outputPath: string = "package.tgz") {
-	// 1. Scan directory using NPM publish target
+	// 1. Scan directory using NPM target (defaults to mode "publish")
 	const ctx = await vign.scan({
-		target: makeNPM("publish"),
+		target: makeNPM("publish"), // or simply makeNPM()
 		cwd,
 		dirs: false, // Return only files (directories are created implicitly by tar)
-		skipInternal: true, // Speed up scan
+		skipInternal: true, // Speed up scan by ignoring .git contents
 	})
 
 	// 2. Extract list of included file paths
@@ -46,7 +47,7 @@ async function packNpmTarball(cwd: string = process.cwd(), outputPath: string = 
 			gzip: true,
 			file: outputPath,
 			cwd,
-			prefix: "package", // NPM standard tar root directory prefix
+			prefix: "package", // Standard NPM tar root directory prefix ("package/")
 		},
 		filePaths,
 	)
@@ -55,17 +56,6 @@ async function packNpmTarball(cwd: string = process.cwd(), outputPath: string = 
 }
 
 packNpmTarball()
-```
-
-## Handling Bundled Dependencies (`mode: "bundle"`)
-
-If your package uses `bundledDependencies` / `bundleDependencies` and you want to include sub-dependency files inside `node_modules/`, use `makeNPM("bundle")`:
-
-```ts
-const ctx = await vign.scan({
-	target: makeNPM("bundle"),
-	dirs: false,
-})
 ```
 
 ## Related Wiki Pages
