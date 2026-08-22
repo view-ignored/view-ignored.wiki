@@ -4,19 +4,6 @@ Welcome to the official documentation wiki for **`view-ignored`**!
 
 `view-ignored` retrieves a list of files ignored or included by **Git**, **NPM**, **Yarn**, **JSR**, **Deno**, **Bun**, **VS Code Extension CLI (`vsce`)**, and custom targets.
 
----
-
-## Highlights
-
-- **Reader.** Get included files by parsing configurations directly, without wrapping CLI tools.
-- **Reasoning.** Detailed tracing of why specific files are included or excluded with rule-origin paths.
-- **Fast & Streaming.** Highly optimized performance with native `scanStream` support for massive file trees.
-- **Plugins.** Built-in targets for popular tools + custom target support via the `Target` interface.
-- **Execution Control.** Fine-tune traversal with `within`, `depth`, `skipDepth`, `skipInternal`, and standard `AbortSignal`.
-- **Browser & Windows.** Fully compatible with browser environments, custom filesystem adapters (`memfs`), and Windows paths.
-
----
-
 ## Why this library exists
 
 This library was created to solve several long-standing issues in the JavaScript ecosystem:
@@ -25,8 +12,6 @@ This library was created to solve several long-standing issues in the JavaScript
 - **Heavy Dependencies:** Alternative analysis libraries (such as `npm-packlist` or `ignore-walk`) carry deep, complex, and heavy dependency trees.
 - **Lack of Wildmatch Support:** Standard JS glob engines do not strictly adhere to Git's native wildmatch algorithm.
 - **No Explanability:** There was no lightweight, high-performance way to query _why_ a particular file was included or excluded with a traceable rule-origin path.
-
----
 
 ## v1 Roadmap
 
@@ -39,8 +24,6 @@ This library was created to solve several long-standing issues in the JavaScript
 - [ ] **\*Move targets into separate packages.** Decouple individual target modules into scoped sub-packages to reduce core bundle size (optional).
 
 <sub>\* - Optional.</sub>
-
----
 
 ## Documentation Index
 
@@ -56,8 +39,6 @@ This library was created to solve several long-standing issues in the JavaScript
 - [Deno Target](Target-Deno) — Emulates `deno publish` sequential manifest searching (`deno.json`, `jsr.json`).
 - [Custom Targets](Target-Custom) — Learn how to create custom targets by implementing the `Target` interface.
 
----
-
 ### Scan Options & API Reference
 
 - [`target`](Option-target) — Specify target matcher configuration (Git, NPM, Bun, etc.).
@@ -71,13 +52,9 @@ This library was created to solve several long-standing issues in the JavaScript
 - [`dirs`](Option-dirs) — Include or exclude directory paths in returned result set.
 - [`fs`](Option-fs) — Pass custom filesystem adapter for browser or memory filesystem (`memfs`) compatibility.
 
----
-
 ### CLI Tools
 
 - [`vign-diff` Diagnostic CLI](CLI-vign-diff) — Command-line utility for diffing `view-ignored` output against native system tools and generating GitHub issues.
-
----
 
 ### Guides & Tutorials
 
@@ -87,8 +64,6 @@ This library was created to solve several long-standing issues in the JavaScript
 - [How to Watch Files for Changes](How-to-watch-files) — Live file watcher integration (chokidar / fs.watch) combining initial scan with incremental event handling.
 - [How to Create a Target Plugin Package](How-to-create-plugin-public-npm-package) — Building and publishing custom target plugin NPM/JSR packages using `@view-ignored/create`.
 - [How to Contribute](How-to-contribute) — Architecture overview, setup, test suites (`bun test`, `bun run test:packlist`), linting, formatting, and PR guidelines.
-
----
 
 ## Tool Source Code References
 
@@ -108,8 +83,6 @@ Below are links to original tool source implementations and references that `vie
   - [`@vscode/vsce`](https://github.com/microsoft/vscode-vsce) (VS Code Extension publishing CLI)
 - **JSR & Deno**:
   - [`denoland/deno`](https://github.com/denoland/deno) (Deno CLI publishing engine)
-
----
 
 ## Related Projects & Ecosystem Links
 
