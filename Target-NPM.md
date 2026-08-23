@@ -4,7 +4,7 @@ The `makeNPM(mode)` target emulates the file selection algorithm used by `npm pa
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/npm.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/npm.ts) and [`src/targets/npmManifest.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/npmManifest.ts)
+- **Our Implementation**: [`src/targets/npm.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/npm.ts) and [`src/targets/npmManifest.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/npmManifest.ts)
 - **Original NPM Implementation**: [`npm-packlist`](https://github.com/npm/npm-packlist)
 
 ## Target Modes

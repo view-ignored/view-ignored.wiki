@@ -4,8 +4,8 @@ You can create custom targets by implementing the `Target` interface. This allow
 
 ## Source Code & Reference Links
 
-- **Target Interface Definition**: [`src/targets/target.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/target.ts)
-- **Built-in Target Implementations**: [`src/targets/`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/)
+- **Target Interface Definition**: [`src/targets/target.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/target.ts)
+- **Built-in Target Implementations**: [`src/targets/`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/)
 
 ## The `Target` Interface
 

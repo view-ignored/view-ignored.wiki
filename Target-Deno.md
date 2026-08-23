@@ -4,7 +4,7 @@ The `makeDeno()` target emulates file selection for Deno package publishing (`de
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/deno.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/deno.ts)
+- **Our Implementation**: [`src/targets/deno.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/deno.ts)
 - **Original Deno Implementation**: [denoland/deno](https://github.com/denoland/deno)
 
 ## Original Algorithm & CLI Logic

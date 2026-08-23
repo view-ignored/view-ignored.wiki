@@ -22,7 +22,7 @@ Requirements:
 
 ```bash
 # Clone the repository
-git clone https://github.com/Mopsgamer/view-ignored.git
+git clone https://github.com/view-ignored/view-ignored.git
 cd view-ignored
 
 # Install dependencies

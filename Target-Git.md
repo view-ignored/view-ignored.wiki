@@ -4,7 +4,7 @@ The `makeGit()` target emulates Git's native file status and ignore rules resolu
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/git.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/git.ts) and [`src/targets/gitConfig.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/gitConfig.ts)
+- **Our Implementation**: [`src/targets/git.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/git.ts) and [`src/targets/gitConfig.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/gitConfig.ts)
 - **Original Git Implementation**:
   - Git's `dir.c`: [git/dir.c](https://github.com/git/git/blob/master/dir.c) (specifically `setup_standard_excludes`)
   - Git's `wildmatch.c`: [git/wildmatch.c](https://github.com/git/git/blob/master/wildmatch.c)

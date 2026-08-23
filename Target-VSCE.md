@@ -4,9 +4,9 @@ The `makeVSCE()` target emulates the file matching algorithm of the VS Code Exte
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/vsce.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/vsce.ts) and [`src/targets/vsceManifest.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/vsceManifest.ts)
+- **Our Implementation**: [`src/targets/vsce.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/vsce.ts) and [`src/targets/vsceManifest.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/vsceManifest.ts)
 - **Original VSCE Implementation**: [`@vscode/vsce`](https://github.com/microsoft/vscode-vsce)
-- **VS Code Extension**: [Mopsgamer/view-ignored-vscode](https://github.com/Mopsgamer/view-ignored-vscode)
+- **VS Code Extension**: [view-ignored/vscode](https://github.com/view-ignored/vscode)
 
 ## Original Algorithm & CLI Logic
 

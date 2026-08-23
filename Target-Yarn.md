@@ -4,7 +4,7 @@ The `makeYarn()` target emulates the workspace packaging behavior of modern Yarn
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/yarn.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/yarn.ts)
+- **Our Implementation**: [`src/targets/yarn.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/yarn.ts)
 - **Original Yarn Implementation**: [`@yarnpkg/plugin-pack`](https://github.com/yarnpkg/berry/tree/master/packages/plugin-pack)
 
 ## Original Algorithm & CLI Logic

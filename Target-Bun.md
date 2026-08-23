@@ -4,7 +4,7 @@ The `makeBun()` target emulates Bun's native package packing engine (`bun pm pac
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/bun.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/bun.ts)
+- **Our Implementation**: [`src/targets/bun.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/bun.ts)
 - **Original Bun Engine**: [oven-sh/bun](https://github.com/oven-sh/bun) (Rust package manager packer)
 
 ## Original Algorithm & CLI Logic

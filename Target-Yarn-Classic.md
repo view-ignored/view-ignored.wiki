@@ -4,7 +4,7 @@ The `makeYarnClassic()` target emulates legacy Yarn v1 (`yarn pack`).
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/yarnClassic.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/yarnClassic.ts)
+- **Our Implementation**: [`src/targets/yarnClassic.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/yarnClassic.ts)
 - **Original Yarn Classic Implementation**: [`yarnpkg/yarn`](https://github.com/yarnpkg/yarn)
 
 ## Original Algorithm & CLI Logic

@@ -4,7 +4,7 @@ The `makeJSR()` target emulates the file selection algorithm of JSR package publ
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/jsr.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/jsr.ts) and [`src/targets/jsrManifest.ts`](https://github.com/Mopsgamer/view-ignored/tree/main/src/targets/jsrManifest.ts)
+- **Our Implementation**: [`src/targets/jsr.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/jsr.ts) and [`src/targets/jsrManifest.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/jsrManifest.ts)
 - **Original JSR/Deno Implementation**: [denoland/deno](https://github.com/denoland/deno)
 
 ## Original Algorithm & CLI Logic

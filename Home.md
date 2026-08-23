@@ -88,7 +88,7 @@ Below are links to original tool source implementations and references that `vie
 
 ## Related Projects & Ecosystem Links
 
-- **VS Code Extension**: [Mopsgamer/view-ignored-vscode](https://github.com/Mopsgamer/view-ignored-vscode) — VS Code extension powered by `view-ignored` for visual file ignore inspection.
+- **VS Code Extension**: [view-ignored/vscode](https://github.com/view-ignored/vscode) — VS Code extension powered by `view-ignored` for visual file ignore inspection.
 - **Path Utilities**: [jsr.io/@m234/path](https://jsr.io/@m234/path) — Utility to sort, convert, and format paths.
 - **`ignore-walk`**: [npmx.dev/package/ignore-walk](https://npmx.dev/package/ignore-walk) — Node module for directory walking with ignore files.
 - **`npm-packlist`**: [npmx.dev/package/npm-packlist](https://npmx.dev/package/npm-packlist) — Listing files to be included in an npm package.
