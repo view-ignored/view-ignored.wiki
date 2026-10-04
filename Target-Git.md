@@ -70,17 +70,7 @@ if (match) {
 }
 ```
 
-### Fast Git Scan with `skipInternal`
-
-```ts
-const ctx = await vign.scan({
-	target: makeGit(),
-	skipInternal: true, // Skips reading .git directory contents for maximum speed
-})
-```
-
 ## Related Wiki Pages
 
-- [Option `skipInternal`](Option-skipInternal)
 - [Target Custom](Target-Custom)
 - [Home](Home)

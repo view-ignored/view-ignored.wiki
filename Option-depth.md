@@ -75,5 +75,4 @@ const ctx = await vign.scan({
 ## Related Wiki Pages
 
 - [Option skipDepth](Option-skipDepth)
-- [Option skipInternal](Option-skipInternal)
 - [Home](Home)

@@ -6,7 +6,7 @@ Thank you for your interest in contributing to `view-ignored`!
 
 The repository is organized under `src/`:
 
-- **`src/scan.ts` / `src/scanParallel.ts`**: High-performance parallel directory traversal engine, handling file walking, `within` option, `AbortSignal`, depth limits, and `skipInternal`.
+- **`src/scan.ts` / `src/scanParallel.ts`**: High-performance parallel directory traversal engine, handling file walking, `within` option, `AbortSignal`, and depth limits.
 - **`src/stream.ts` / `src/patterns/matcherStream.ts`**: Event-driven streaming scan pipeline (`scanStream`).
 - **`src/patterns/`**: Low-level wildmatch matching engine, pattern compiler (`ruleCompile`, `ruleTest`), extractors (`extractGitignore`, `extractNpmignore`, `packagejson`), resource loaders, and context patchers (`matcherContextPatch.ts`).
 - **`src/targets/`**: Target definitions for Git, NPM, Bun, Yarn, Yarn Classic, VSCE, JSR, and Deno.

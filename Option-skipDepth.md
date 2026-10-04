@@ -22,7 +22,7 @@ When `depth` is specified and `skipDepth` is `true`, `view-ignored` skips evalua
 
 ### Why Not Use
 
-- **Stats Impact**: Affects `MatcherContext.totalDirs`, `MatcherContext.totalFiles`, `MatcherContext.totalMatchedFiles`, and `MatcherContext.depthPaths`. Do not use if exact file/directory counters for skipped subdirectories are required.
+- **Stats Impact**: Affects `MatcherContext.totalMatchedDirs` and `MatcherContext.totalMatchedFiles`. Do not use if exact file/directory counters for skipped subdirectories are required.
 
 ## Code Examples
 
@@ -52,5 +52,4 @@ const ctx = await vign.scan({
 ## Related Wiki Pages
 
 - [Option depth](Option-depth)
-- [Option skipInternal](Option-skipInternal)
 - [Home](Home)

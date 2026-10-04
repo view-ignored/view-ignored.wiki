@@ -99,11 +99,10 @@ stream.addEventListener("dirent", ({ detail }) => {
 	}
 })
 
-stream.start()
+await stream.start()
 ```
 
 ## Related Wiki Pages
 
 - [How to Use Stream](How-to-use-stream)
-- [Option skipInternal](Option-skipInternal)
 - [Home](Home)

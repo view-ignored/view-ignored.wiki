@@ -50,7 +50,6 @@ This library was created to solve several long-standing issues in the JavaScript
 - [`depth`](Option-depth) — Limit maximum directory traversal depth.
 - [`signal`](Option-signal) — Pass `AbortSignal` for instant mid-flight scan cancellation.
 - [`skipDepth`](Option-skipDepth) — Fast shallow scan optimization when combined with `depth`.
-- [`skipInternal`](Option-skipInternal) — Skip reading contents of internal blocklist directories (e.g., `.git`, `node_modules`).
 - [`dirs`](Option-dirs) — Include or exclude directory paths in returned result set.
 - [`fs`](Option-fs) — Pass custom filesystem adapter for browser or memory filesystem (`memfs`) compatibility.
 
@@ -60,7 +59,7 @@ This library was created to solve several long-standing issues in the JavaScript
 
 ### Guides & Tutorials
 
-- [How to Pack an NPM Tarball](How-to-pack-npm-tar) — Step-by-step guide to packing `.tgz` archives with `makeNPM("publish")` and `tar`.
+- [How to Pack an NPM Tarball](How-to-pack-npm-tar) — Step-by-step guide to packing `.tgz` archives with `makeNPM("publish")` and `modern-tar`.
 - [How to Use `scanStream`](How-to-use-stream) — Processing massive directory trees with minimal memory overhead using event streams.
 - [How to Use Incremental Updates](How-to-use-incremental) — Building and updating context incrementally path-by-path (`matcherContextAddPath` / `matcherContextRemovePath`) without scanning the whole file tree.
 - [How to Watch Files for Changes](How-to-watch-files) — Live file watcher integration (chokidar / fs.watch) combining initial scan with incremental event handling.

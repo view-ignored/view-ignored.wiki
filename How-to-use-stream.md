@@ -22,7 +22,7 @@ const stream = vign.scanStream(options)
 - **`"end"`**: Emitted when traversal completes. `event.detail` contains the full `MatcherContext`.
 
 > [!IMPORTANT]
-> You **must** call `stream.start()` after registering your event listeners to begin directory traversal.
+> You **must** call `await stream.start()` after registering your event listeners to begin directory traversal.
 
 ## Code Example: Standard Node.js / Bun Stream
 
@@ -50,13 +50,13 @@ stream.addEventListener(
 	"end",
 	({ detail: ctx }) => {
 		console.log(`Scan finished. Found ${count} included entries.`)
-		console.log(`Total files checked: ${ctx.total.get(".")?.totalFiles}`)
+		console.log(`Total matched files: ${ctx.total.get(".")?.totalMatchedFiles}`)
 	},
 	{ once: true },
 )
 
 // Start the stream processing
-stream.start()
+await stream.start()
 ```
 
 ## Streaming with `AbortSignal` Cancellation
@@ -78,7 +78,7 @@ stream.addEventListener("dirent", ({ detail }) => {
 	}
 })
 
-stream.start()
+await stream.start()
 ```
 
 ## Browser Streaming with Custom FS
@@ -97,7 +97,7 @@ stream.addEventListener("dirent", (e) => {
 	console.log("Browser entry:", e.detail.path)
 })
 
-stream.start()
+await stream.start()
 ```
 
 ## Related Wiki Pages

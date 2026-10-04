@@ -1,6 +1,6 @@
 # `vign-diff` Diagnostic CLI Tool
 
-`vign-diff` is a built-in diagnostic CLI utility designed to hunt for bugs and verify ignore rules by comparing `view-ignored` scan output directly against real system command-line tools (such as native Git, NPM, Bun, Yarn, VSCE, JSR, or Deno).
+`vign-diff` is a built-in diagnostic CLI utility designed to check ignore rules by comparing `view-ignored` scan output directly against real system tools (such as native Git, NPM, Bun, Yarn, VSCE, JSR, or Deno).
 
 ## Command Overview
 
@@ -11,7 +11,7 @@ vign-diff [command] <target> [flags]
 ### Commands
 
 - **`diff`** _(default)_: Compares `view-ignored` results against native system CLI execution output, reporting any discrepancies.
-- **`list`** / **`ls`**: Lists all included files resolved by `view-ignored` for a specific target with high-precision execution timings (`µs` / `ms`).
+- **`list`** / **`ls`**: Lists all included files resolved by `view-ignored` for a specific target with execution timings (`µs` / `ms`).
 
 ### Supported Targets
 
@@ -21,7 +21,7 @@ vign-diff [command] <target> [flags]
 
 | Flag              | Short | Description                                                                                  |
 | :---------------- | :---- | :------------------------------------------------------------------------------------------- |
-| `--issue`         | `-i`  | Automatically opens a pre-filled GitHub issue in browser if discrepancies are detected.      |
+| `--issue`         | `-i`  | Opens a pre-filled GitHub issue in browser if discrepancies are detected.                    |
 | `--verbose`       | `-V`  | Prints raw JSON diff report.                                                                 |
 | `--help`          | `-h`  | Displays help message and flag options.                                                      |
 | `--version`       | `-v`  | Displays current package version.                                                            |
@@ -30,7 +30,6 @@ vign-diff [command] <target> [flags]
 | `--mode <mode>`   | `-m`  | Specifies target mode for NPM-like packers (`publish`, `bundle`, `list`).                    |
 | `--depth <num>`   | —     | Sets maximum directory recursion depth limit.                                                |
 | `--dirs`          | —     | Include or exclude directory paths in scan.                                                  |
-| `--skip-internal` | —     | Enables or disables skipping internal blocklist entries (`.git`, `node_modules`).            |
 | `--invert`        | —     | Sets rule inverting (`true`, `false`, or `2`).                                               |
 
 ## Usage Examples
@@ -55,7 +54,7 @@ vign-diff git -s untracked
 vign-diff list npm
 ```
 
-### 4. Run Diagnostics Across All Installed Tools & Auto-Open Issue on Discrepancy
+### 4. Run Diagnostics Across All Installed Tools
 
 ```bash
 vign-diff all -i
@@ -71,9 +70,9 @@ bun out/cli/vign-diff.js git
 ## How `vign-diff` Works
 
 1. Spawns system CLI command (e.g., `git ls-files --others --exclude-standard --cached` or `npm pack --dry-run --json`).
-2. Runs `view-ignored` target scanner (`makeGit()`, `makeNPM()`, etc.) in parallel.
+2. Runs `view-ignored` target scanner (`makeGit()`, `makeNPM()`, etc.) concurrently.
 3. Compares file sets and pinpoints missing files or unexpectedly included files.
-4. If `--issue` is set, constructs a GitHub issue URL pre-filled with the exact target, environment status, and JSON discrepancy payload.
+4. If `--issue` is set, constructs a GitHub issue URL pre-filled with the target, environment details, and discrepancy payload.
 
 ## Related Wiki Pages
 
