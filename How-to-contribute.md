@@ -71,13 +71,13 @@ bun bench --diff main
 
 ## Diagnostic CLI Tool (`vign-diff`)
 
-Use `vign-diff` to check for discrepancies between `view-ignored` and real system CLIs (Git, NPM, Bun, Yarn, VSCE, JSR, Deno). See full [`vign-diff` CLI Documentation](CLI-vign-diff).
+Use `vign-diff` to check for discrepancies between `view-ignored` and real system CLIs. See full [`vign-diff` CLI Documentation](CLI-vign-diff).
 
 ```bash
 bun run dev # Build output files
-bun scripts/vign-diff.js git
-bun scripts/vign-diff.js npm
-bun scripts/vign-diff.js all
+bun scripts/vign-diff.ts git
+bun scripts/vign-diff.ts npm
+bun scripts/vign-diff.ts all
 ```
 
 ## Repository Learnings
