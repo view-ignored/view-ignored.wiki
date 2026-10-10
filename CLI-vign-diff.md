@@ -1,11 +1,13 @@
 # `vign-diff` Diagnostic CLI Tool
 
-`vign-diff` is a built-in diagnostic CLI utility designed to check ignore rules by comparing `view-ignored` scan output directly against real system tools (such as native Git, NPM, Bun, Yarn, VSCE, JSR, or Deno).
+`vign-diff` is a TS script file and CLI utility designed to check ignore rules by comparing `view-ignored` scan output directly against real system tools.
+
+It's available only under repo's  `scripts` directory. It's not public!
 
 ## Command Overview
 
 ```bash
-vign-diff [command] <target> [flags]
+bun scripts/vign-diff.ts [command] <target> [flags]
 ```
 
 ### Commands
@@ -39,32 +41,25 @@ vign-diff [command] <target> [flags]
 Compare `view-ignored` against system Git output:
 
 ```bash
-vign-diff git
+bun scripts/vign-diff.ts git
 ```
 
 ### 2. Check Untracked Files Only
 
 ```bash
-vign-diff git -s untracked
+bun scripts/vign-diff.ts git -s untracked
 ```
 
 ### 3. List Package Files for NPM Target
 
 ```bash
-vign-diff list npm
+bun scripts/vign-diff.ts list npm
 ```
 
 ### 4. Run Diagnostics Across All Installed Tools
 
 ```bash
-vign-diff all -i
-```
-
-### 5. Running from Local Build in Repo
-
-```bash
-bun run dev
-bun out/cli/vign-diff.js git
+bun scripts/vign-diff.ts all -i
 ```
 
 ## How `vign-diff` Works
