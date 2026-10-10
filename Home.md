@@ -13,7 +13,7 @@ This library was created to solve several long-standing issues in the JavaScript
 - **Inconsistent Ignore Behavior:** Tools like VS Code, CLI bundlers, and custom scripts often differ in how they evaluate `.gitignore` and `.npmignore` patterns.
 - **Heavy Dependencies:** Alternative analysis libraries (such as `npm-packlist` or `ignore-walk`) carry deep, complex, and heavy dependency trees.
 - **Lack of Wildmatch Support:** Standard JS glob engines do not strictly adhere to Git's native wildmatch algorithm.
-- **No Explanability:** There was no lightweight, high-performance way to query _why_ a particular file was included or excluded with a traceable rule-origin path.
+- **No Explainability:** There was no lightweight, high-performance way to query _why_ a particular file was included or excluded with a traceable rule-origin path.
 
 ## v1 Roadmap
 
@@ -23,9 +23,7 @@ This library was created to solve several long-standing issues in the JavaScript
 - [x] **Handle Git config.** Parse and support Git system/global settings (such as local `.git/config` reference rules and `core.excludesfile` parsing).
 - [x] **Include node_modules bundled dependencies correctly.** Walk subdependency folders under `bundledDependencies` for accurate package manager packing emulation.
 - [ ] **Ensure compatibility and references.** Perfect self-tests and comparisons against real CLI packaging output.
-- [ ] **\*Move targets into separate packages.** Decouple individual target modules into scoped sub-packages to reduce core bundle size (optional).
-
-<sub>\* - Optional.</sub>
+- [ ] **Target Plugins.** Decouple target modules into separate packages via `@view-ignored/create`.
 
 ## Documentation Index
 
