@@ -17,7 +17,7 @@ The repository is organized under `src/`:
 
 Requirements:
 
-- [Bun](https://bun.sh) (v1.0 or later)
+- [Bun](https://bun.sh) (v1.4.2 or later)
 - Node.js (>= 22)
 
 ```bash
@@ -75,12 +75,12 @@ Use `vign-diff` to check for discrepancies between `view-ignored` and real syste
 
 ```bash
 bun run dev # Build output files
-bun out/cli/vign-diff.js git
-bun out/cli/vign-diff.js npm
-bun out/cli/vign-diff.js all
+bun scripts/vign-diff.js git
+bun scripts/vign-diff.js npm
+bun scripts/vign-diff.js all
 ```
 
-## Repository Guidelines & Principles
+## Repository Learnings
 
 1. **Target Design**: Target implementations must **never** rely on `process.env` environment variables or modify global state. Use options/modes (e.g. `mode: "publish" | "bundle" | "list"`).
 2. **Zero-Allocation Rule Iteration**: Do not mutate target objects with temporary fields (such as `_flatRules`) or allocate arrays for rule iteration inside hot matching loops. Iterate directly over target `internalRules`.
