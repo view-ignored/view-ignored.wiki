@@ -38,7 +38,7 @@ Importantly:
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const ctx = await vign.scan({
 	target: makeGit(),
@@ -54,7 +54,7 @@ console.log(ctx.paths.has("test/index.test.ts")) // false (not scanned)
 
 ```ts
 import * as vign from "view-ignored"
-import { makeNPM } from "view-ignored/targets"
+import { makeNPM } from "@view-ignored/target-npm"
 
 const ctx = await vign.scan({
 	target: makeNPM("publish"),
@@ -68,7 +68,7 @@ When an item in `within` points to a single file, `view-ignored` checks it via `
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const ctx = await vign.scan({
 	target: makeGit(),

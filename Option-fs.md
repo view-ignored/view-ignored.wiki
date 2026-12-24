@@ -42,7 +42,7 @@ export interface FsAdapter {
 
 ```ts
 import * as vign from "view-ignored/browser"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 import { createFsFromVolume, Volume } from "memfs"
 
 const vol = Volume.fromJSON({
@@ -67,7 +67,7 @@ console.log(ctx.paths.has("node_modules/")) // false
 
 ```ts
 import * as vign from "view-ignored/browser"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 import { readdir, readFile, stat } from "original-fs"
 
 const customFs = { readdir, readFile, stat }

@@ -2,9 +2,11 @@
 
 Welcome to the official documentation wiki for **`view-ignored`**!
 
-`view-ignored` retrieves a list of files ignored or included by **Git**, **NPM**, **Yarn**, **JSR**, **Deno**, **Bun**, **VS Code Extension CLI (`vsce`)**, and custom targets.
+`view-ignored` is target-agnostic. It retrieves a list of files ignored or included by **Git**, **NPM**, **Yarn**, **JSR**, **Deno**, **Bun**, **VS Code Extension CLI (`vsce`)**, and custom targets.
 
-You can find it on [npmx.dev](https://npmx.dev/package/view-ignored) and [npmjs.com](https://npmjs.com/package/view-ignored).
+Built-in targets are published as separate `@view-ignored/target-*` packages in the [`view-ignored/targets`](https://github.com/view-ignored/targets) repository.
+
+You can find the core package on [npmx.dev](https://npmx.dev/package/view-ignored) and [npmjs.com](https://npmjs.com/package/view-ignored).
 
 ## Why this library exists
 
@@ -23,21 +25,27 @@ This library was created to solve several long-standing issues in the JavaScript
 - [x] **Handle Git config.** Parse and support Git system/global settings (such as local `.git/config` reference rules and `core.excludesfile` parsing).
 - [x] **Include node_modules bundled dependencies correctly.** Walk subdependency folders under `bundledDependencies` for accurate package manager packing emulation.
 - [ ] **Ensure compatibility and references.** Perfect self-tests and comparisons against real CLI packaging output.
-- [ ] **Target Plugins.** Decouple target modules into separate packages via `@view-ignored/create`.
+- [x] **Target Plugins.** Decoupled built-in targets into published `@view-ignored/target-*` packages.
 
 ## Documentation Index
 
 ### Supported Targets
 
-- [Git Target](Target-Git) — Emulates native Git `dir.c` / `wildmatch.c` algorithm, `.gitignore`, `.git/info/exclude`, and system/global configs.
-- [NPM Target](Target-NPM) — Emulates `npm pack` and `npm-packlist` (modes: `"publish"`, `"bundle"`, `"list"`).
-- [Bun Target](Target-Bun) — Emulates `bun pm pack` Rust engine logic and manifest exclusions.
-- [Yarn Target](Target-Yarn) — Emulates modern Yarn (Berry v2+) `@yarnpkg/plugin-pack` logic.
-- [Yarn Classic Target](Target-Yarn-Classic) — Emulates legacy Yarn v1 (`yarn pack`) case-insensitive matching.
-- [VSCE Target](Target-VSCE) — Emulates VS Code Extension CLI (`vsce package`) and `.vscodeignore` fallback rules.
-- [JSR Target](Target-JSR) — Emulates `jsr publish` manifest parsing (`jsr.json` / `jsr.jsonc`).
-- [Deno Target](Target-Deno) — Emulates `deno publish` sequential manifest searching (`deno.json`, `jsr.json`).
+- [Git Target](Target-Git) — [`@view-ignored/target-git`](https://npmx.dev/package/@view-ignored/target-git) — Emulates native Git `dir.c` / `wildmatch.c` algorithm, `.gitignore`, `.git/info/exclude`, and system/global configs.
+- [NPM Target](Target-NPM) — [`@view-ignored/target-npm`](https://npmx.dev/package/@view-ignored/target-npm) — Emulates `npm pack` and `npm-packlist` (modes: `"publish"`, `"bundle"`, `"list"`).
+- [Bun Target](Target-Bun) — [`@view-ignored/target-bun`](https://npmx.dev/package/@view-ignored/target-bun) — Emulates `bun pm pack` Rust engine logic and manifest exclusions.
+- [Yarn Target](Target-Yarn) — [`@view-ignored/target-yarn`](https://npmx.dev/package/@view-ignored/target-yarn) — Emulates modern Yarn (Berry v2+) `@yarnpkg/plugin-pack` logic.
+- [Yarn Classic Target](Target-Yarn-Classic) — [`@view-ignored/target-yarn-classic`](https://npmx.dev/package/@view-ignored/target-yarn-classic) — Emulates legacy Yarn v1 (`yarn pack`) case-insensitive matching.
+- [VSCE Target](Target-VSCE) — [`@view-ignored/target-vsce`](https://npmx.dev/package/@view-ignored/target-vsce) — Emulates VS Code Extension CLI (`vsce package`) and `.vscodeignore` fallback rules.
+- [JSR Target](Target-JSR) — [`@view-ignored/target-jsr`](https://npmx.dev/package/@view-ignored/target-jsr) — Emulates `jsr publish` manifest parsing (`jsr.json` / `jsr.jsonc`).
+- [Deno Target](Target-Deno) — [`@view-ignored/target-deno`](https://npmx.dev/package/@view-ignored/target-deno) — Emulates `deno publish` sequential manifest searching (`deno.json`, `jsr.json`).
 - [Custom Targets](Target-Custom) — Learn how to create custom targets by implementing the `Target` interface.
+
+Install the core package and the target package you need, for example:
+
+```bash
+bun add view-ignored @view-ignored/target-git
+```
 
 ### Scan Options & API Reference
 
@@ -51,10 +59,6 @@ This library was created to solve several long-standing issues in the JavaScript
 - [`dirs`](Option-dirs) — Include or exclude directory paths in returned result set.
 - [`fs`](Option-fs) — Pass custom filesystem adapter for browser or memory filesystem (`memfs`) compatibility.
 
-### CLI Tools
-
-- [`vign-diff` Diagnostic CLI](CLI-vign-diff) — Command-line utility for diffing `view-ignored` output against native system tools and generating GitHub issues.
-
 ### Guides & Tutorials
 
 - [How to Pack an NPM Tarball](How-to-pack-npm-tar) — Step-by-step guide to packing `.tgz` archives with `makeNPM("publish")` and `modern-tar`.
@@ -62,7 +66,7 @@ This library was created to solve several long-standing issues in the JavaScript
 - [How to Use Incremental Updates](How-to-use-incremental) — Building and updating context incrementally path-by-path (`matcherContextAddPath` / `matcherContextRemovePath`) without scanning the whole file tree.
 - [How to Watch Files for Changes](How-to-watch-files) — Live file watcher integration (chokidar / fs.watch) combining initial scan with incremental event handling.
 - [How to Create a Target Plugin Package](How-to-create-plugin-public-npm-package) — Building and publishing custom target plugin NPM/JSR packages using `@view-ignored/create`.
-- [How to Contribute](How-to-contribute) — Architecture overview, setup, test suites (`bun test`, `bun run test:packlist`), linting, formatting, and PR guidelines.
+- [How to Contribute](How-to-contribute) — Architecture overview, setup, test commands, linting, formatting, and PR guidelines.
 
 ## Tool Source Code References
 
@@ -85,6 +89,8 @@ Below are links to original tool source implementations and references that `vie
 
 ## Related Projects & Ecosystem Links
 
+- **Target Packages**: [view-ignored/targets](https://github.com/view-ignored/targets) — Monorepo for the built-in `@view-ignored/target-*` packages and benchmarks.
+- **Target Generator**: [`@view-ignored/create`](https://npmx.dev/package/@view-ignored/create) — CLI generator for new target plugin packages.
 - **VS Code Extension**: [view-ignored/vscode](https://github.com/view-ignored/vscode) — VS Code extension powered by `view-ignored` for visual file ignore inspection.
 - **Path Utilities**: [jsr.io/@m234/path](https://jsr.io/@m234/path) — Utility to sort, convert, and format paths.
 - **`ignore-walk`**: [npmx.dev/package/ignore-walk](https://npmx.dev/package/ignore-walk) — Node module for directory walking with ignore files.

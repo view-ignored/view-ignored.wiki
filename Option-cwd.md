@@ -32,7 +32,7 @@ cwd?: string
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const ctx = await vign.scan({
 	target: makeGit(),
@@ -47,7 +47,7 @@ console.log(ctx.paths.has("src/index.ts"))
 
 ```ts
 import * as vign from "view-ignored"
-import { makeNPM } from "view-ignored/targets"
+import { makeNPM } from "@view-ignored/target-npm"
 
 const packages = ["packages/core", "packages/cli", "packages/utils"]
 
@@ -76,7 +76,7 @@ const ctx = await vign.scan({
 
 ```ts
 import * as vign from "view-ignored/browser"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const ctx = await vign.scan({
 	target: makeGit(),

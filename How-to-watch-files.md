@@ -8,7 +8,7 @@ This guide demonstrates how to pair `view-ignored` with file watcher libraries (
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 import { matcherContextAddPath, matcherContextRemovePath } from "view-ignored/patterns"
 import chokidar from "chokidar"
 

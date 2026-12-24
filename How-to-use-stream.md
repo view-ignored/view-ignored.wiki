@@ -8,7 +8,7 @@
 import * as vign from "view-ignored"
 // or import * as vign from "view-ignored/stream"
 // or import * as vign from "view-ignored/browser/stream"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const stream = vign.scanStream(options)
 ```
@@ -28,7 +28,7 @@ const stream = vign.scanStream(options)
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const stream = vign.scanStream({
 	target: makeGit(),
@@ -63,7 +63,7 @@ await stream.start()
 
 ```ts
 import * as vign from "view-ignored/stream"
-import { makeNPM } from "view-ignored/targets"
+import { makeNPM } from "@view-ignored/target-npm"
 
 const controller = new AbortController()
 const stream = vign.scanStream({
@@ -85,7 +85,7 @@ await stream.start()
 
 ```ts
 import * as vign from "view-ignored/browser/stream"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const stream = vign.scanStream({
 	target: makeGit(),

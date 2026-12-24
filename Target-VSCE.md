@@ -1,10 +1,16 @@
 # VSCE Target (VS Code Extension CLI)
 
-The `makeVSCE()` target emulates the file matching algorithm of the VS Code Extension CLI (`vsce package` / `@vscode/vsce`).
+The `makeVSCE()` target from [`@view-ignored/target-vsce`](https://npmx.dev/package/@view-ignored/target-vsce) emulates the file matching algorithm of the VS Code Extension CLI (`vsce package` / `@vscode/vsce`).
+
+## Installation
+
+```bash
+bun add view-ignored @view-ignored/target-vsce
+```
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/vsce.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/vsce.ts) and [`src/targets/vsceManifest.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/vsceManifest.ts)
+- **Our Implementation**: [`packages/target-vsce/src/index.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-vsce/src/index.ts) and [`vsceManifest.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-vsce/src/vsceManifest.ts)
 - **Original VSCE Implementation**: [`@vscode/vsce`](https://github.com/microsoft/vscode-vsce)
 - **VS Code Extension**: [view-ignored/vscode](https://github.com/view-ignored/vscode)
 
@@ -30,17 +36,11 @@ To verify `view-ignored` results against native `vsce`:
 vsce ls
 ```
 
-Diagnostic CLI command:
-
-```bash
-vign-diff vsce
-```
-
 ## Usage Example
 
 ```ts
 import * as vign from "view-ignored"
-import { makeVSCE } from "view-ignored/targets"
+import { makeVSCE } from "@view-ignored/target-vsce"
 
 const ctx = await vign.scan({
 	target: makeVSCE(),

@@ -15,6 +15,12 @@ target: Target
 
 `target` defines the rule sets, extractor functions (for `.gitignore`, `.npmignore`, `.vscodeignore`, `package.json`, etc.), and root traversal path. It tells `view-ignored` which tool's ignore semantics to emulate (e.g. Git, NPM, Bun, Yarn, VSCE, JSR, Deno, or Custom).
 
+Built-in targets are separate packages. Install `view-ignored` and the target package you need, for example:
+
+```bash
+bun add view-ignored @view-ignored/target-git
+```
+
 ## Why Use / Why Not Use
 
 ### Why Use
@@ -32,7 +38,7 @@ target: Target
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const ctx = await vign.scan({
 	target: makeGit(),
@@ -43,7 +49,7 @@ const ctx = await vign.scan({
 
 ```ts
 import * as vign from "view-ignored"
-import { makeNPM } from "view-ignored/targets"
+import { makeNPM } from "@view-ignored/target-npm"
 
 const ctx = await vign.scan({
 	target: makeNPM("publish"),
@@ -54,7 +60,7 @@ const ctx = await vign.scan({
 
 ```ts
 import * as vign from "view-ignored"
-import { makeNPM } from "view-ignored/targets"
+import { makeNPM } from "@view-ignored/target-npm"
 
 const ctx = await vign.scan({
 	target: makeNPM("bundle"),

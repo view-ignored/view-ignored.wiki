@@ -1,10 +1,16 @@
 # Git Target
 
-The `makeGit()` target emulates Git's native file status and ignore rules resolution algorithm according to the official Git specification.
+The `makeGit()` target from [`@view-ignored/target-git`](https://npmx.dev/package/@view-ignored/target-git) emulates Git's native file status and ignore rules resolution algorithm according to the official Git specification.
+
+## Installation
+
+```bash
+bun add view-ignored @view-ignored/target-git
+```
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/git.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/git.ts) and [`src/targets/gitConfig.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/gitConfig.ts)
+- **Our Implementation**: [`packages/target-git/src/index.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-git/src/index.ts), [`gitConfig.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-git/src/gitConfig.ts), and [`gitIndex.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-git/src/gitIndex.ts)
 - **Original Git Implementation**:
   - Git's `dir.c`: [git/dir.c](https://github.com/git/git/blob/master/dir.c) (specifically `setup_standard_excludes`)
   - Git's `wildmatch.c`: [git/wildmatch.c](https://github.com/git/git/blob/master/wildmatch.c)
@@ -37,19 +43,13 @@ To verify `view-ignored` results against native Git on your system:
 git ls-files --others --exclude-standard --cached
 ```
 
-Or run the built-in diagnostic CLI tool:
-
-```bash
-vign-diff git
-```
-
 ## Usage Examples
 
 ### Basic Git Scan
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const ctx = await vign.scan({
 	target: makeGit(),

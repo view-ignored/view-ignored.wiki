@@ -1,10 +1,16 @@
 # JSR Target
 
-The `makeJSR()` target emulates the file selection algorithm of JSR package publishing (`jsr publish`).
+The `makeJSR()` target from [`@view-ignored/target-jsr`](https://npmx.dev/package/@view-ignored/target-jsr) emulates the file selection algorithm of JSR package publishing (`jsr publish`).
+
+## Installation
+
+```bash
+bun add view-ignored @view-ignored/target-jsr
+```
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/jsr.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/jsr.ts) and [`src/targets/jsrManifest.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/jsrManifest.ts)
+- **Our Implementation**: [`packages/target-jsr/src/index.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-jsr/src/index.ts) and [`jsrManifest.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-jsr/src/jsrManifest.ts)
 - **Original JSR/Deno Implementation**: [denoland/deno](https://github.com/denoland/deno)
 
 ## Original Algorithm & CLI Logic
@@ -31,17 +37,11 @@ npx jsr publish --dry-run
 deno publish --dry-run
 ```
 
-Diagnostic CLI command:
-
-```bash
-vign-diff jsr
-```
-
 ## Usage Example
 
 ```ts
 import * as vign from "view-ignored"
-import { makeJSR } from "view-ignored/targets"
+import { makeJSR } from "@view-ignored/target-jsr"
 
 const ctx = await vign.scan({
 	target: makeJSR(),

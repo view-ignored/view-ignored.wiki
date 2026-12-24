@@ -1,10 +1,16 @@
 # Yarn Target (Yarn Berry v2+)
 
-The `makeYarn()` target emulates the workspace packaging behavior of modern Yarn (Berry v2+).
+The `makeYarn()` target from [`@view-ignored/target-yarn`](https://npmx.dev/package/@view-ignored/target-yarn) emulates the workspace packaging behavior of modern Yarn (Berry v2+).
+
+## Installation
+
+```bash
+bun add view-ignored @view-ignored/target-yarn
+```
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/yarn.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/yarn.ts)
+- **Our Implementation**: [`packages/target-yarn/src/index.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-yarn/src/index.ts)
 - **Original Yarn Implementation**: [`@yarnpkg/plugin-pack`](https://github.com/yarnpkg/berry/tree/master/packages/plugin-pack)
 
 ## Original Algorithm & CLI Logic
@@ -30,17 +36,11 @@ To verify `view-ignored` results against Yarn Berry:
 yarn pack --dry-run
 ```
 
-Diagnostic CLI command:
-
-```bash
-vign-diff yarn
-```
-
 ## Usage Example
 
 ```ts
 import * as vign from "view-ignored"
-import { makeYarn } from "view-ignored/targets"
+import { makeYarn } from "@view-ignored/target-yarn"
 
 const ctx = await vign.scan({
 	target: makeYarn(),

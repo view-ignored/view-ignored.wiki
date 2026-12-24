@@ -1,10 +1,16 @@
 # Bun Target
 
-The `makeBun()` target emulates Bun's native package packing engine (`bun pm pack`).
+The `makeBun()` target from [`@view-ignored/target-bun`](https://npmx.dev/package/@view-ignored/target-bun) emulates Bun's native package packing engine (`bun pm pack`).
+
+## Installation
+
+```bash
+bun add view-ignored @view-ignored/target-bun
+```
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/bun.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/bun.ts)
+- **Our Implementation**: [`packages/target-bun/src/index.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-bun/src/index.ts)
 - **Original Bun Engine**: [oven-sh/bun](https://github.com/oven-sh/bun) (Rust package manager packer)
 
 ## Original Algorithm & CLI Logic
@@ -30,17 +36,11 @@ To verify `view-ignored` results against native Bun on your system:
 bun pm pack --dry-run
 ```
 
-Diagnostic CLI command:
-
-```bash
-vign-diff bun
-```
-
 ## Usage Example
 
 ```ts
 import * as vign from "view-ignored"
-import { makeBun } from "view-ignored/targets"
+import { makeBun } from "@view-ignored/target-bun"
 
 const ctx = await vign.scan({
 	target: makeBun(),

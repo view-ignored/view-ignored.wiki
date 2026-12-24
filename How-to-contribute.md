@@ -8,10 +8,10 @@ The repository is organized under `src/`:
 
 - **`src/scan.ts` / `src/scanParallel.ts`**: High-performance parallel directory traversal engine, handling file walking, `within` option, `AbortSignal`, and depth limits.
 - **`src/stream.ts` / `src/patterns/matcherStream.ts`**: Event-driven streaming scan pipeline (`scanStream`).
-- **`src/patterns/`**: Low-level wildmatch matching engine, pattern compiler (`ruleCompile`, `ruleTest`), extractors (`extractGitignore`, `extractNpmignore`, `packagejson`), resource loaders, and context patchers (`matcherContextPatch.ts`).
-- **`src/targets/`**: Target definitions for Git, NPM, Bun, Yarn, Yarn Classic, VSCE, JSR, and Deno.
+- **`src/patterns/`**: Low-level wildmatch matching engine, pattern compiler (`ruleCompile`, `ruleTest`), core extractors (`extractGitignore`, `extractNpmignore`), resource loaders, and context patchers (`matcherContextPatch.ts`). Manifest extractors live in their target packages.
+- **`src/target.ts`**: Core `Target` interface.
 - **`src/browser.ts`**: Entry points for browser and custom filesystem compatibility.
-- **`src/cli/`**: Diagnostic CLI tool (`vign-diff`).
+- **Target packages**: Built-in target implementations live in the [`view-ignored/targets`](https://github.com/view-ignored/targets) monorepo under `packages/target-*`.
 
 ## Development Setup
 
@@ -34,51 +34,37 @@ bun install
 Before submitting code, ensure all test suites pass:
 
 ```bash
-# Run all tests
+# Run core tests
 bun test
-
-# Run base tests without self/packlist integration
-bun run test:base
-
-# Run target-specific tests
-bun run test:targets
 
 # Run pattern-specific tests
 bun run test:patterns
-
-# Run npm-packlist compatibility tests (68/68)
-bun run test:packlist
-
-# Run Git wildmatch compatibility tests (346/346)
-bun run test:wildmatch
 
 # Run full pre-release validation
 bun run prerelease
 ```
 
-## Running Benchmarks
+Target packages have their own tests in the [`view-ignored/targets`](https://github.com/view-ignored/targets) repository. These include NPM packlist and Git wildmatch compatibility tests.
 
 ```bash
-# Run benchmarks
-bun bench
+cd targets
+bun test
+bun run coverage
+bun run prerelease
+```
 
-# Benchmark comparison against another git branch/ref
-bun bench --diff main
+## Running Benchmarks
+
+Benchmarks live in the [`view-ignored/targets`](https://github.com/view-ignored/targets) repository:
+
+```bash
+cd targets
+bun run bench
+bun run benchreadme
 ```
 
 > [!NOTE]
 > Do not put benchmark statistics into PR descriptions or titles.
-
-## Diagnostic CLI Tool (`vign-diff`)
-
-Use `vign-diff` to check for discrepancies between `view-ignored` and real system CLIs. See full [`vign-diff` CLI Documentation](CLI-vign-diff).
-
-```bash
-bun run dev # Build output files
-bun scripts/vign-diff.ts git
-bun scripts/vign-diff.ts npm
-bun scripts/vign-diff.ts all
-```
 
 ## Repository Learnings
 
@@ -95,6 +81,5 @@ bun scripts/vign-diff.ts all
 
 ## Related Wiki Pages
 
-- [CLI `vign-diff`](CLI-vign-diff)
 - [How to Create a Target Plugin Package](How-to-create-plugin-public-npm-package)
 - [Home](Home)

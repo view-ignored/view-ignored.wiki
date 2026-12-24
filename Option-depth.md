@@ -35,7 +35,7 @@ Limits directory traversal to a maximum depth relative to `cwd`:
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const ctx = await vign.scan({
 	target: makeGit(),
@@ -52,7 +52,7 @@ for (const path of ctx.paths.keys()) {
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const ctx = await vign.scan({
 	target: makeGit(),

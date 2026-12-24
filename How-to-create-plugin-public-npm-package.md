@@ -2,6 +2,8 @@
 
 Target plugins extend `view-ignored` with custom target rules, extractors, and manifest parsers for specialized toolchains or frameworks.
 
+The built-in targets are maintained as `@view-ignored/target-*` packages in the [`view-ignored/targets`](https://github.com/view-ignored/targets) monorepo. Use them as references when you build your own package.
+
 ## Creating Target Plugins with `@view-ignored/create`
 
 To create a new target plugin package, use the generator package `@view-ignored/create` (binary `vign-create`).

@@ -36,7 +36,7 @@ signal?: AbortSignal | null
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const controller = new AbortController()
 // Abort after 500ms
@@ -59,7 +59,7 @@ try {
 ```ts
 import express from "express"
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const app = express()
 
@@ -85,7 +85,7 @@ app.get("/scan", async (req, res) => {
 
 ```ts
 import * as vign from "view-ignored/stream"
-import { makeNPM } from "view-ignored/targets"
+import { makeNPM } from "@view-ignored/target-npm"
 
 const controller = new AbortController()
 const stream = vign.scanStream({

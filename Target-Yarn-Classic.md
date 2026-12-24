@@ -1,10 +1,16 @@
 # Yarn Classic Target (Yarn v1)
 
-The `makeYarnClassic()` target emulates legacy Yarn v1 (`yarn pack`).
+The `makeYarnClassic()` target from [`@view-ignored/target-yarn-classic`](https://npmx.dev/package/@view-ignored/target-yarn-classic) emulates legacy Yarn v1 (`yarn pack`).
+
+## Installation
+
+```bash
+bun add view-ignored @view-ignored/target-yarn-classic
+```
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/yarnClassic.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/yarnClassic.ts)
+- **Our Implementation**: [`packages/target-yarn-classic/src/index.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-yarn-classic/src/index.ts)
 - **Original Yarn Classic Implementation**: [`yarnpkg/yarn`](https://github.com/yarnpkg/yarn)
 
 ## Original Algorithm & CLI Logic
@@ -29,17 +35,11 @@ To verify `view-ignored` results against Yarn v1:
 yarn pack --dry-run
 ```
 
-Diagnostic CLI command:
-
-```bash
-vign-diff yarn-classic
-```
-
 ## Usage Example
 
 ```ts
 import * as vign from "view-ignored"
-import { makeYarnClassic } from "view-ignored/targets"
+import { makeYarnClassic } from "@view-ignored/target-yarn-classic"
 
 const ctx = await vign.scan({
 	target: makeYarnClassic(),

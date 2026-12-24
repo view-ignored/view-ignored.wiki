@@ -1,10 +1,16 @@
 # Deno Target
 
-The `makeDeno()` target emulates file selection for Deno package publishing (`deno publish`).
+The `makeDeno()` target from [`@view-ignored/target-deno`](https://npmx.dev/package/@view-ignored/target-deno) emulates file selection for Deno package publishing (`deno publish`).
+
+## Installation
+
+```bash
+bun add view-ignored @view-ignored/target-deno
+```
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/deno.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/deno.ts)
+- **Our Implementation**: [`packages/target-deno/src/index.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-deno/src/index.ts)
 - **Original Deno Implementation**: [denoland/deno](https://github.com/denoland/deno)
 
 ## Original Algorithm & CLI Logic
@@ -32,17 +38,11 @@ To verify `view-ignored` results against native Deno:
 deno publish --dry-run
 ```
 
-Diagnostic CLI command:
-
-```bash
-vign-diff deno
-```
-
 ## Usage Example
 
 ```ts
 import * as vign from "view-ignored"
-import { makeDeno } from "view-ignored/targets"
+import { makeDeno } from "@view-ignored/target-deno"
 
 const ctx = await vign.scan({
 	target: makeDeno(),

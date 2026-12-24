@@ -1,10 +1,16 @@
 # Target NPM
 
-The `makeNPM(mode)` target emulates the file selection algorithm used by `npm pack` and the official [`npm-packlist`](https://github.com/npm/npm-packlist) package.
+The `makeNPM(mode)` target from [`@view-ignored/target-npm`](https://npmx.dev/package/@view-ignored/target-npm) emulates the file selection algorithm used by `npm pack` and the official [`npm-packlist`](https://github.com/npm/npm-packlist) package.
+
+## Installation
+
+```bash
+bun add view-ignored @view-ignored/target-npm
+```
 
 ## Source Code & Reference Links
 
-- **Our Implementation**: [`src/targets/npm.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/npm.ts) and [`src/targets/npmManifest.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/npmManifest.ts)
+- **Our Implementation**: [`packages/target-npm/src/index.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-npm/src/index.ts), [`npmManifest.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-npm/src/npmManifest.ts), and [`packagejson.ts`](https://github.com/view-ignored/targets/blob/main/packages/target-npm/src/packagejson.ts)
 - **Original NPM Implementation**: [`npm-packlist`](https://github.com/npm/npm-packlist)
 
 ## Target Modes
@@ -49,17 +55,11 @@ To verify `view-ignored` results against native NPM on your system:
 npm pack --dry-run
 ```
 
-Diagnostic CLI command:
-
-```bash
-vign-diff npm
-```
-
 ## Usage Example
 
 ```ts
 import * as vign from "view-ignored"
-import { makeNPM } from "view-ignored/targets"
+import { makeNPM } from "@view-ignored/target-npm"
 
 // Scan directory using NPM publish rules (default)
 const ctx = await vign.scan({

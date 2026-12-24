@@ -15,7 +15,7 @@ NPM packing has subtle edge cases and precedence quirks.
 ## Method 1: Directory Scan (`vign.scan`)
 
 ```bash
-bun add view-ignored modern-tar
+bun add view-ignored @view-ignored/target-npm modern-tar
 ```
 
 ```ts
@@ -23,7 +23,7 @@ import { createWriteStream } from "node:fs"
 import { pipeline } from "node:stream/promises"
 import { createGzip } from "node:zlib"
 import * as vign from "view-ignored"
-import { makeNPM } from "view-ignored/targets"
+import { makeNPM } from "@view-ignored/target-npm"
 import { packTar, type TarSource } from "modern-tar/fs"
 
 async function packNpmTarball(cwd = process.cwd(), outputPath = "package.tgz") {
@@ -55,7 +55,7 @@ import { createWriteStream } from "node:fs"
 import { pipeline } from "node:stream/promises"
 import { createGzip } from "node:zlib"
 import * as vign from "view-ignored/stream"
-import { makeNPM } from "view-ignored/targets"
+import { makeNPM } from "@view-ignored/target-npm"
 import { packTar, type TarSource } from "modern-tar/fs"
 
 async function streamNpmTarball(cwd = process.cwd(), outputPath = "package.tgz") {

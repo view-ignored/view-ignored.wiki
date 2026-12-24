@@ -30,7 +30,7 @@ When `depth` is specified and `skipDepth` is `true`, `view-ignored` skips evalua
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 
 const ctx = await vign.scan({
 	target: makeGit(),

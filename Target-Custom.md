@@ -4,8 +4,8 @@ You can create custom targets by implementing the `Target` interface. This allow
 
 ## Source Code & Reference Links
 
-- **Target Interface Definition**: [`src/targets/target.ts`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/target.ts)
-- **Built-in Target Implementations**: [`src/targets/`](https://github.com/view-ignored/view-ignored/tree/main/src/targets/)
+- **Target Interface Definition**: [`src/target.ts`](https://github.com/view-ignored/view-ignored/blob/main/src/target.ts)
+- **Built-in Target Implementations**: [`view-ignored/targets/packages`](https://github.com/view-ignored/targets/tree/main/packages)
 
 ## The `Target` Interface
 
@@ -36,7 +36,7 @@ export interface Target {
 This example demonstrates a Docker-like target that extracts `.dockerignore` rules and caches compiled glob patterns outside hot execution paths:
 
 ```ts
-import type { Target } from "view-ignored/targets"
+import type { Target } from "view-ignored/target"
 import {
 	type Extractor,
 	extractGitignore,
@@ -82,7 +82,7 @@ export function makeDocker(): Target {
 If your target needs to read configuration files before scanning (like parsing `.gitconfig` or `package.json`), implement the `init` function:
 
 ```ts
-import type { Target } from "view-ignored/targets"
+import type { Target } from "view-ignored/target"
 import { ruleTest } from "view-ignored/patterns"
 
 export function makeCustomWithInit(): Target {

@@ -33,7 +33,7 @@ const ctx: MatcherContext = {
 
 ```ts
 import * as vign from "view-ignored"
-import { makeGit } from "view-ignored/targets"
+import { makeGit } from "@view-ignored/target-git"
 import { matcherContextAddPath, type MatcherContext } from "view-ignored/patterns"
 
 const options = {
